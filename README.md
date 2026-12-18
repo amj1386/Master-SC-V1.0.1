@@ -1,38 +1,128 @@
-# Master-SC-V1.0.1
-a Fast Calculator for (+) (-) (*) (%) (/) (sq) (abs) (sin, cos, tan, cot) and more much section taht is developing. We need to you for developing. read terms of edit code in Version File of Program.
+# ARASH Debate Bot
 
+این پروژه یک نمونه اجرایی اولیه برای مدیریت مناظره در تلگرام و بله با هسته مشترک است.
 
-VERSION FILE Master SC 1.0.1 (README)
--------------------------------------------
-(⌐■_■)
-welcome to Scientific Calculator
-virtual machin for calulations V1.0.1(CMD)
-ISW Corporation™. all rights reserved 2022.
--------------------------------------------
+## امکانات پیاده‌سازی‌شده
 
-# Name Program: Scientific Calculator
-# Version: 1.0.1(CMD)
-# Publisher: ISW
-# Collection: Master
-# author: Am J
-# Status: Is Developing
-# Language: English for Now
-# License Status: NO
-# E-mail author: www.amirmahdijamali777@gmail.com
-# git hub author: https://github.com/amj1386?tab=projects&type=new
-# Source Status: Open source, subject to the following legal terms
+- اجرای هم‌زمان ربات تلگرام و بله با توکن‌های مستقل
+- ثبت کاربران با نام کاربری و رمز عبور هش‌شده
+- تعریف مدیر از طریق شناسه عددی پیام‌رسان
+- ایجاد مناظره با شماره و موضوع
+- تخصیص هشت نقش سخنرانی و تیم‌ها
+- الزام به تخصیص دقیقاً پنج داور پیش از شروع
+- شروع مناظره فقط توسط مدیر
+- دریافت ویس سخنران نوبت فعال و رد ویس بیش از چهار دقیقه
+- پخش ویس برای همه کاربران تخصیص‌یافته به مناظره
+- دریافت جمع‌بندی صوتی داوران و گزارش صوتی ۴۵ ثانیه‌ای گروه خاکستری
+- پیاده‌سازی شش معیار امتیازدهی داوران
+- نظرسنجی خصوصی دوگانه از اعضای خاکستری پس از پنج دقیقه
+- تبدیل صوت به متن و تحلیل متن داوران با موتور محلی
+- تولید و ارسال گزارش نهایی با شماره داوران به‌جای نام آن‌ها
 
+## پیش‌نیازها
 
-[Legal terms of source code editing]:
-1. Since all rights are reserved to the author, any collaboration must be done with the author's agreement (via email), otherwise it is illegal.
-2. In case of editing and making profit from the author's program, the decision maker is final in dividing the profit from each distribution or editing.
-3. The ultimate goal is to develop the program as much as possible.
+- Python 3.11 یا جدیدتر
+- FFmpeg
+- Ollama برای تحلیل متن
+- فضای ذخیره‌سازی کافی برای مدل تشخیص گفتار و فایل‌های صوتی
 
+## نصب
 
+```bash
+python -m venv .venv
+```
 
-8/10/2022 - Am J - ISW
+فعال‌سازی در ویندوز:
 
+```powershell
+.venv\Scripts\Activate.ps1
+```
 
+فعال‌سازی در لینوکس:
 
+```bash
+source .venv/bin/activate
+```
 
+نصب وابستگی‌ها:
 
+```bash
+pip install -r requirements.txt
+```
+
+فایل `.env.example` را به `.env` کپی کنید و توکن‌ها و شناسه مدیران را وارد کنید.
+
+برای نمونه، مدل Qwen را در Ollama دریافت و سرویس را اجرا کنید:
+
+```bash
+ollama pull qwen3:8b
+ollama serve
+```
+
+اجرای ربات:
+
+```bash
+python run.py
+```
+
+## راه‌اندازی اولیه
+
+1. مدیر از BotFather در تلگرام و از پنل/مسیر رسمی ساخت ربات بله توکن دریافت می‌کند.
+2. مدیر در هر پیام‌رسان به ربات `/start` و سپس `/myid` می‌فرستد و شناسه عددی را در `ADMIN_IDS_TELEGRAM` یا `ADMIN_IDS_BALE` قرار می‌دهد.
+3. مدیر توکن‌ها و شناسه‌ها را در `.env` قرار می‌دهد و برنامه را دوباره اجرا می‌کند.
+4. کاربران باید ابتدا به ربات پیام `/start` بدهند تا ربات بتواند به آن‌ها پیام خصوصی ارسال کند.
+5. مدیر کاربران را ثبت و به مناظره تخصیص می‌دهد.
+
+## فرمان‌های مدیر
+
+```text
+/register username password display_name speaker
+/register username password display_name judge
+/register username password display_name gray 1
+/create 101 موضوع مناظره
+/assign 101 speaker1 1 Prime Minister
+/assign 101 speaker2 2 Leader of Opposition
+/assign 101 speaker3 1 Deputy Prime Minister
+/assign 101 speaker4 2 Deputy Leader of Opposition
+/assign 101 speaker5 3 Member of Government
+/assign 101 speaker6 4 Member of Opposition
+/assign 101 speaker7 3 Government Whip
+/assign 101 speaker8 4 Opposition Whip
+/assign 101 judge1 0 judge
+/assign 101 judge2 0 judge
+/assign 101 judge3 0 judge
+/assign 101 judge4 0 judge
+/assign 101 judge5 0 judge
+/assign 101 gray1 0 gray
+/startdebate 101
+/publish 101
+```
+
+برای اعضای خاکستری، شماره گروه در زمان ثبت‌نام بین ۱ تا ۴ تعیین می‌شود. در حال حاضر برای هر گروه می‌توان چند عضو ثبت کرد.
+
+## ثبت امتیاز
+
+هر داور پس از ورود، این دستور را با امتیازهای شش معیار اجرا می‌کند:
+
+```text
+/score 101 1 27 22 13 9 9 9 توضیح کوتاه داور
+```
+
+ترتیب امتیازها: استدلال، پاسخگویی، بیان، انسجام، همکاری تیمی، زمان و قوانین.
+
+سقف امتیازها به‌ترتیب ۳۰، ۲۵، ۱۵، ۱۰، ۱۰ و ۱۰ است.
+
+## نکات عملیاتی مهم
+
+- کاربران باید در همان پیام‌رسانی که برای آن ثبت‌نام شده‌اند به ربات `/start` بزنند.
+- فایل‌های صوتی در پوشه `media` ذخیره می‌شوند؛ برای حفظ سوابق، از این پوشه نسخه پشتیبان تهیه کنید.
+- توکن‌ها و رمزها را در مخزن عمومی Git قرار ندهید.
+- فرمان ثبت‌نام و ورود پس از پردازش تا حد امکان از گفت‌وگو حذف می‌شوند، اما حذف پیام در هر پیام‌رسان تضمین‌شده نیست.
+- شناسه فایل صوتی بین تلگرام و بله قابل استفاده مشترک نیست؛ در ارسال بین دو پیام‌رسان فایل دریافت و دوباره بارگذاری می‌شود.
+- نسخه فعلی از دریافت ویس پس از پایان ضبط پشتیبانی می‌کند و ضبط زنده یا قطع خودکار میکروفون ندارد. مدت ویس پس از ارسال کنترل می‌شود.
+- مدیر باید پس از تکمیل امتیازها و پردازش صوت‌ها فرمان `/publish` را اجرا کند.
+- رأی‌گیری با دکمه‌های داخل پیام خصوصی انجام می‌شود و هر عضو خاکستری برای هر سؤال فقط یک رأی دارد.
+
+## محدودیت نسخه اولیه
+
+این نسخه برای آزمایش و توسعه کنترل‌شده آماده شده است و پیش از اجرای رسمی باید در هر دو پیام‌رسان آزمایش شود. محدودیت‌های مهم شامل نبود پنل وب، نبود بازیابی رمز عبور، نبود صف پایدار وظایف، نبود کنترل کامل تراکنش در رقابت چند پیام هم‌زمان، نبود احراز هویت دومرحله‌ای و نیاز به بازبینی انسانی متن‌های تبدیل‌شده و تحلیل AI است.

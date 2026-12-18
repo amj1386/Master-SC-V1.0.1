@@ -1,0 +1,4 @@
+FROM D:\ARASH\AI\Models\Qwen3\Qwen3-8B-Q4_K_M.gguf
+
+PARAMETER num_ctx 4096
+PARAMETER temperature 0.6
